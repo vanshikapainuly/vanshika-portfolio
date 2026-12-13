@@ -6,7 +6,8 @@
  */
 import WatercolourBlobs from './WatercolourBlobs.astro';
 import HeroDoodle from './doodles/HeroDoodle.astro';
-import { person, isRealLink } from '../data/profile';
+import SocialLinks from './SocialLinks.astro';
+import { person } from '../data/profile';
 ---
 
 <!-- `relative` + `isolate` keep the blobs (z-index -10) inside this section -->
@@ -45,24 +46,10 @@ import { person, isRealLink } from '../data/profile';
         <a href="#contact" class="sticker-btn bg-coral-soft">Say hi ✉️</a>
       </div>
 
-      <!-- Social links as small labelled stickers -->
-      <ul class="mt-8 flex flex-wrap gap-3">
-        {
-          [
-            { label: 'LinkedIn', url: person.linkedin, bg: 'bg-sky-soft' },
-            { label: 'GitHub', url: person.github, bg: 'bg-lilac-soft' },
-          ]
-            .filter((link) => isRealLink(link.url))
-            .map((link) => (
-              <li>
-                <a href={link.url} target="_blank" rel="noopener noreferrer" class:list={['sticker-btn px-4 py-2 text-sm', link.bg]}>
-                  {link.label} <span aria-hidden="true">↗</span>
-                  <span class="sr-only">(opens in a new tab)</span>
-                </a>
-              </li>
-            ))
-        }
-      </ul>
+      <!-- LinkedIn + GitHub (shared with the Contact section) -->
+      <div class="mt-8">
+        <SocialLinks />
+      </div>
     </div>
 
     <!-- Doodle side -->

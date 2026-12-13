@@ -1,21 +1,24 @@
 ---
 /**
- * Projects.astro: a grid of project cards.
+ * Projects.astro: a grid of colourful project cards.
  * To add a project, add an entry to `projects` in profile.ts
  * (and a Markdown file in src/content/projects/ for its page).
  */
 import Section from './Section.astro';
 import ProjectCard from './ProjectCard.astro';
 import { projects } from '../data/profile';
+
+// Card colours, used in turn (full class names so Tailwind generates them).
+const cardColours = ['bg-lilac-soft', 'bg-sky-soft', 'bg-mustard-soft', 'bg-coral-soft'];
 ---
 
-<Section id="projects" title="Projects">
+<Section id="projects" title="Projects" doodle="rocket" colour="mustard" blobSide="left">
   <!-- 1 column on phones, 2 on wider screens -->
-  <ul class="grid gap-6 sm:grid-cols-2">
+  <ul class="grid gap-8 sm:grid-cols-2">
     {
-      projects.map((project) => (
+      projects.map((project, i) => (
         <li>
-          <ProjectCard project={project} />
+          <ProjectCard project={project} bg={cardColours[i % cardColours.length]} />
         </li>
       ))
     }

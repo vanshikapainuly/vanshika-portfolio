@@ -1,6 +1,6 @@
 ---
 /**
- * About.astro: your About paragraphs, plus a small "at a glance" card.
+ * About.astro: your About paragraphs, plus a colourful "at a glance" sticker.
  * All text comes from `person.about` and `experience` in profile.ts.
  */
 import Section from './Section.astro';
@@ -10,21 +10,21 @@ import { person, experience } from '../data/profile';
 const currentJob = experience[0];
 ---
 
-<Section id="about" title="About">
-  <div class="grid gap-10 md:grid-cols-[1fr_18rem]">
+<Section id="about" title="About me" doodle="hello" colour="sky" blobSide="left">
+  <div class="grid items-start gap-10 md:grid-cols-[1fr_20rem]">
     <div class="space-y-5 text-lg leading-relaxed">
       {person.about.map((paragraph) => <p>{paragraph}</p>)}
     </div>
 
-    <aside aria-label="At a glance" class="h-fit rounded-2xl border border-line bg-card p-6">
-      <dl class="space-y-4">
+    <aside aria-label="At a glance" class="sticker rotate-1 rounded-3xl bg-mustard-soft p-6">
+      <dl class="space-y-5">
         <div>
-          <dt class="text-sm font-semibold uppercase tracking-wide text-muted">Currently</dt>
-          <dd class="mt-1">{currentJob.role}, {currentJob.company}</dd>
+          <dt class="text-sm font-bold tracking-wide text-mustard-ink uppercase">💼 Currently</dt>
+          <dd class="mt-1 font-semibold">{currentJob.role}, {currentJob.company}</dd>
         </div>
         <div>
-          <dt class="text-sm font-semibold uppercase tracking-wide text-muted">Based in</dt>
-          <dd class="mt-1">{person.location}</dd>
+          <dt class="text-sm font-bold tracking-wide text-mustard-ink uppercase">📍 Based in</dt>
+          <dd class="mt-1 font-semibold">{person.heroLocation}</dd>
         </div>
       </dl>
     </aside>

@@ -29,6 +29,8 @@ export interface Project {
   year?: string;
   githubUrl: string;
   demoUrl: string;
+  /** Mini cartoon on the card: 'quiz' | 'cloud-shield' | 'bus' | 'qr' */
+  doodle: 'quiz' | 'cloud-shield' | 'bus' | 'qr';
 }
 
 export interface Job {
@@ -149,6 +151,7 @@ export const projects: Project[] = [
     status: 'In progress',
     githubUrl: '<ADD LINK>',
     demoUrl: '<ADD LINK>',
+    doodle: 'quiz',
   },
   {
     slug: 'cloudguard',
@@ -159,6 +162,7 @@ export const projects: Project[] = [
     status: 'In progress',
     githubUrl: '<ADD LINK>',
     demoUrl: '<ADD LINK>',
+    doodle: 'cloud-shield',
   },
   {
     slug: 'bus-ps',
@@ -170,6 +174,7 @@ export const projects: Project[] = [
     year: '2024',
     githubUrl: '<ADD LINK>',
     demoUrl: '<ADD LINK>',
+    doodle: 'bus',
   },
   {
     slug: 'qr-file-share',
@@ -181,6 +186,7 @@ export const projects: Project[] = [
     year: '2023',
     githubUrl: '<ADD LINK>',
     demoUrl: '<ADD LINK>',
+    doodle: 'qr',
   },
 ];
 

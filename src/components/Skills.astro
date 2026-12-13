@@ -1,25 +1,36 @@
 ---
 /**
- * Skills.astro: skills shown as chips, grouped by category.
+ * Skills.astro: skills shown as chips, one colourful card per group.
  * Edit the `skills` list in profile.ts to change them.
  */
 import Section from './Section.astro';
 import { skills } from '../data/profile';
+
+// One colour per group, used in turn (full class names so Tailwind generates them).
+const groupColours = [
+  { card: 'bg-teal-soft', title: 'text-teal-ink' },
+  { card: 'bg-coral-soft', title: 'text-coral-ink' },
+  { card: 'bg-lilac-soft', title: 'text-lilac-ink' },
+  { card: 'bg-sky-soft', title: 'text-sky-ink' },
+];
 ---
 
-<Section id="skills" title="Skills">
+<Section id="skills" title="Skills" doodle="toolbox" colour="teal">
   <div class="grid gap-8 sm:grid-cols-2">
     {
-      skills.map((group) => (
-        <div class="rounded-2xl border border-line bg-card p-6">
-          <h3 class="text-lg font-semibold">{group.group}</h3>
-          <ul class="mt-4 flex flex-wrap gap-2">
-            {group.items.map((skill) => (
-              <li class="rounded-full bg-accent-soft px-3 py-1.5 text-sm font-medium text-accent">{skill}</li>
-            ))}
-          </ul>
-        </div>
-      ))
+      skills.map((group, i) => {
+        const colour = groupColours[i % groupColours.length];
+        return (
+          <div class:list={['sticker rounded-3xl p-6', colour.card]}>
+            <h3 class:list={['text-xl font-bold', colour.title]}>{group.group}</h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {group.items.map((skill) => (
+                <li class="rounded-full border-2 border-ink bg-card px-3 py-1 text-sm font-semibold">{skill}</li>
+              ))}
+            </ul>
+          </div>
+        );
+      })
     }
   </div>
 </Section>

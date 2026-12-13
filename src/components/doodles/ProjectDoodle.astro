@@ -1,0 +1,96 @@
+---
+/**
+ * ProjectDoodle.astro: a mini cartoon for each project card.
+ *
+ * Usage: <ProjectDoodle name="bus" />
+ * The name is set per project in profile.ts (`doodle`).
+ * Decorative only (aria-hidden).
+ */
+export type ProjectDoodleName = 'quiz' | 'cloud-shield' | 'bus' | 'qr';
+
+interface Props {
+  name: ProjectDoodleName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<svg class:list={['pd', className]} viewBox="0 0 80 80" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  {
+    name === 'quiz' && (
+      <g>
+        {/* quiz paper with ticks + pencil */}
+        <rect class="f-lilac" x="10" y="8" width="44" height="58" rx="6" transform="translate(4 4)" />
+        <rect class="o f-card" x="10" y="8" width="44" height="58" rx="6" />
+        <rect class="o thin f-teal" x="17" y="18" width="8" height="8" rx="2" />
+        <path class="o thin" d="M31 22h16M31 38h16M31 54h10" />
+        <rect class="o thin f-card" x="17" y="34" width="8" height="8" rx="2" />
+        <rect class="o thin f-coral" x="17" y="50" width="8" height="8" rx="2" />
+        <path class="o thin" d="M19 22l2 2 4-5" />
+        <path class="o f-mustard" d="M52 70l20-28 6 4-20 28-8 2z" />
+      </g>
+    )
+  }
+  {
+    name === 'cloud-shield' && (
+      <g>
+        {/* AWS-style cloud with a friendly shield */}
+        <path class="f-sky" transform="translate(4 4)" d="M18 50c-12 0-16-16-6-22-2-14 14-22 24-14 6-12 26-12 30 4 12 0 16 16 6 22-2 6-6 10-12 10z" />
+        <path class="o f-card" d="M18 50c-12 0-16-16-6-22-2-14 14-22 24-14 6-12 26-12 30 4 12 0 16 16 6 22-2 6-6 10-12 10z" />
+        <path class="o f-teal" d="M40 40l14 5v9c0 9-7 14-14 17-7-3-14-8-14-17v-9z" />
+        <path class="o thin" d="M34 56l4 4 8-9" />
+      </g>
+    )
+  }
+  {
+    name === 'bus' && (
+      <g>
+        {/* front of a smiling bus */}
+        <rect class="f-mustard" x="12" y="8" width="56" height="58" rx="12" transform="translate(4 4)" />
+        <rect class="o f-card" x="12" y="8" width="56" height="58" rx="12" />
+        <rect class="o thin f-sky" x="19" y="16" width="42" height="20" rx="5" />
+        <circle class="o thin f-mustard" cx="24" cy="50" r="5" />
+        <circle class="o thin f-mustard" cx="56" cy="50" r="5" />
+        <path class="o thin" d="M34 52c4 3 8 3 12 0" />
+        <path class="o" d="M20 66v6M60 66v6" />
+      </g>
+    )
+  }
+  {
+    name === 'qr' && (
+      <g>
+        {/* phone showing a QR code */}
+        <rect class="f-coral" x="18" y="4" width="44" height="72" rx="10" transform="translate(4 4)" />
+        <rect class="o f-card" x="18" y="4" width="44" height="72" rx="10" />
+        <rect class="o thin" x="26" y="16" width="12" height="12" rx="2" />
+        <rect class="o thin" x="42" y="16" width="12" height="12" rx="2" />
+        <rect class="o thin" x="26" y="32" width="12" height="12" rx="2" />
+        <rect class="f-ink" x="30" y="20" width="4" height="4" />
+        <rect class="f-ink" x="46" y="20" width="4" height="4" />
+        <rect class="f-ink" x="30" y="36" width="4" height="4" />
+        <path class="o thin" d="M44 34h2M50 34h4M44 40h4M52 42v2" />
+        <path class="o thin" d="M34 64h12" />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  /* No display rule here on purpose: it would override classes like `hidden`
+     passed in from outside. */
+  .o {
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+  .thin {
+    stroke-width: 2.4;
+  }
+  .f-card { fill: var(--card); }
+  .f-ink { fill: var(--ink); }
+  .f-coral { fill: var(--coral); }
+  .f-mustard { fill: var(--mustard); }
+  .f-teal { fill: var(--teal); }
+  .f-lilac { fill: var(--lilac); }
+  .f-sky { fill: var(--sky); }
+</style>

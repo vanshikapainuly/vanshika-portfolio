@@ -72,8 +72,11 @@ const year = new Date().getFullYear();
       <slot />
     </main>
 
-    <footer class="border-t border-line py-8 text-center text-sm text-muted">
-      <p>© {year} {person.name}. Built with Astro &amp; Tailwind CSS.</p>
+    <footer class="py-10 text-center text-sm text-muted">
+      <p>
+        © {year} {person.name} · Made with <span aria-hidden="true" class="text-coral">♥</span><span class="sr-only">love</span>,
+        Astro &amp; Tailwind CSS
+      </p>
     </footer>
 
     <script>

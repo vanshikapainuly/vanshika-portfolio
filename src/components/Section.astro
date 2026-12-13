@@ -1,33 +1,64 @@
 ---
 /**
  * Section.astro: shared wrapper for every home-page section.
- * Gives each section the same width, spacing and heading style.
  *
  * Usage:
- *   <Section id="about" title="About">...content...</Section>
+ *   <Section id="about" title="About" doodle="hello" colour="sky">...</Section>
  *
- * `data-reveal` makes the section fade in on scroll (see BaseLayout).
- * `aria-labelledby` links the section to its heading, so screen readers
- * announce "About, region" when entering it.
+ * - `doodle`: the little cartoon beside the heading (see doodles/SectionDoodle.astro)
+ * - `colour`: tints the doodle sticker and the soft blob behind the section
+ * - `data-reveal` makes the content fade in on scroll (see BaseLayout).
+ * - `aria-labelledby` links the section to its heading, so screen readers
+ *   announce "About, region" when entering it.
  */
+import SectionDoodle, { type DoodleName } from './doodles/SectionDoodle.astro';
+
+export type Colour = 'coral' | 'mustard' | 'teal' | 'lilac' | 'sky';
+
 interface Props {
   id: string;
   title: string;
+  doodle: DoodleName;
+  colour: Colour;
+  /** Which side the background blob sits on. */
+  blobSide?: 'left' | 'right';
 }
 
-const { id, title } = Astro.props;
+const { id, title, doodle, colour, blobSide = 'right' } = Astro.props;
+
+// Tailwind only generates classes it can see written out in full,
+// so each colour's classes are listed here instead of built with `${colour}`.
+const stickerBg: Record<Colour, string> = {
+  coral: 'bg-coral-soft',
+  mustard: 'bg-mustard-soft',
+  teal: 'bg-teal-soft',
+  lilac: 'bg-lilac-soft',
+  sky: 'bg-sky-soft',
+};
 ---
 
-<section id={id} aria-labelledby={`${id}-heading`} data-reveal class="mx-auto max-w-5xl px-5 py-20 sm:py-24">
-  <h2 id={`${id}-heading`} class="text-3xl font-semibold sm:text-4xl">
-    {title}
-    <!-- A short painted-looking underline under every heading -->
-    <span
-      aria-hidden="true"
-      class="mt-3 block h-1.5 w-16 rounded-full bg-linear-to-r from-wash-sky via-wash-lilac to-wash-peach"
-    ></span>
-  </h2>
-  <div class="mt-10">
-    <slot />
+<section id={id} aria-labelledby={`${id}-heading`} class="relative isolate overflow-hidden">
+  <!-- Soft watercolour blob behind the section (decoration) -->
+  <div
+    aria-hidden="true"
+    class:list={[
+      'pointer-events-none absolute top-10 -z-10 h-[28rem] w-[28rem] opacity-35 dark:opacity-20',
+      blobSide === 'right' ? '-right-40' : '-left-40',
+    ]}
+    style={`background: radial-gradient(circle, var(--${colour}) 0%, transparent 68%); border-radius: 55% 45% 60% 40% / 50% 55% 45% 50%;`}
+  >
+  </div>
+
+  <div data-reveal class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+    <div class="flex items-center gap-4">
+      <!-- Doodle in a tilted sticker circle -->
+      <span class:list={['sticker grid h-16 w-16 shrink-0 -rotate-6 place-items-center rounded-2xl', stickerBg[colour]]}>
+        <SectionDoodle name={doodle} class="h-10 w-10" />
+      </span>
+      <h2 id={`${id}-heading`} class="text-3xl font-bold sm:text-5xl">{title}</h2>
+    </div>
+    <div class="mt-10">
+      <slot />
+    </div>
   </div>
 </section>

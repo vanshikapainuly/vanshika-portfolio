@@ -1,6 +1,6 @@
 ---
 /**
- * Experience.astro: a vertical timeline of your jobs.
+ * Experience.astro: one colourful sticker card per job.
  * Each entry comes from the `experience` list in profile.ts (newest first).
  *
  * It's an ordered list (<ol>) because the order matters; screen readers
@@ -8,28 +8,36 @@
  */
 import Section from './Section.astro';
 import { experience } from '../data/profile';
+
+// Card colours, used in turn. Full class names so Tailwind generates them.
+const cardColours = ['bg-coral-soft', 'bg-sky-soft', 'bg-lilac-soft', 'bg-teal-soft'];
+// Colours for the little paint-dot bullets, used in turn.
+const dotColours = ['bg-coral', 'bg-mustard', 'bg-teal', 'bg-lilac', 'bg-sky'];
 ---
 
-<Section id="experience" title="Experience">
-  <!-- The left border is the timeline's vertical line -->
-  <ol class="relative ml-2 space-y-12 border-l-2 border-line">
+<Section id="experience" title="Experience" doodle="briefcase" colour="coral">
+  <ol class="space-y-8">
     {
-      experience.map((job) => (
-        <li class="relative pl-8">
-          {/* The dot on the line, filled with a watercolour gradient */}
-          <span
-            aria-hidden="true"
-            class="absolute -left-[0.6rem] top-1.5 h-4 w-4 rounded-full border-2 border-paper bg-linear-to-br from-wash-sky to-wash-lilac ring-2 ring-accent"
-          />
+      experience.map((job, i) => (
+        <li class:list={['sticker rounded-3xl p-6 sm:p-8', cardColours[i % cardColours.length]]}>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-2xl font-bold">
+              {job.role} <span class="text-coral-ink">@ {job.company}</span>
+            </h3>
+            <p class="sticker rounded-full bg-card px-4 py-1 text-sm font-bold">{job.period}</p>
+          </div>
 
-          <h3 class="text-xl font-semibold">
-            {job.role} <span class="text-accent">· {job.company}</span>
-          </h3>
-          <p class="mt-1 text-sm font-medium text-muted">{job.period}</p>
-
-          <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed marker:text-accent">
-            {job.points.map((point) => (
-              <li>{point}</li>
+          <ul class="mt-5 space-y-3 leading-relaxed">
+            {job.points.map((point, j) => (
+              <li class="flex gap-3">
+                {/* paint-dot bullet with an uneven, hand-made shape */}
+                <span
+                  aria-hidden="true"
+                  class:list={['mt-1.5 h-3.5 w-3.5 shrink-0 border-2 border-ink', dotColours[j % dotColours.length]]}
+                  style="border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;"
+                />
+                <span>{point}</span>
+              </li>
             ))}
           </ul>
         </li>

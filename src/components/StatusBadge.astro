@@ -1,6 +1,6 @@
 ---
 /**
- * StatusBadge.astro: "In progress" (peach) or "Completed" (teal) pill,
+ * StatusBadge.astro: "In progress" (mustard) or "Completed" (teal) sticker,
  * with an optional year next to it.
  * Used on the project cards and on each project page.
  */
@@ -18,13 +18,13 @@ const inProgress = status === 'In progress';
 <p class="flex items-center gap-2 text-sm">
   <span
     class:list={[
-      'inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold',
-      inProgress ? 'bg-progress-soft text-progress' : 'bg-accent-soft text-accent',
+      'inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3 py-0.5 font-bold text-[#22223b]',
+      inProgress ? 'bg-mustard' : 'bg-teal',
     ]}
   >
-    <!-- Small dot: just decoration, the word carries the meaning -->
-    <span aria-hidden="true" class="h-2 w-2 rounded-full bg-current"></span>
+    <!-- Little icon: decoration only, the word carries the meaning -->
+    <span aria-hidden="true">{inProgress ? '🚧' : '✅'}</span>
     {status}
   </span>
-  {year && <span class="text-muted">{year}</span>}
+  {year && <span class="font-semibold text-muted">{year}</span>}
 </p>

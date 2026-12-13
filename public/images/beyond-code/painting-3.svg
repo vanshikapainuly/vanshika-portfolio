@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-  <!-- PLACEHOLDER: replace with a photo of your painting (e.g. painting-3.jpg) and update profile.ts -->
-  <defs>
-    <radialGradient id="a" cx="30%" cy="35%" r="60%"><stop offset="0" stop-color="#d6c8f0"/><stop offset="1" stop-color="#d6c8f0" stop-opacity="0"/></radialGradient>
-    <radialGradient id="b" cx="70%" cy="65%" r="55%"><stop offset="0" stop-color="#cdebdc"/><stop offset="1" stop-color="#cdebdc" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="800" height="600" fill="#fbf8f3"/>
-  <rect width="800" height="600" fill="url(#a)"/>
-  <rect width="800" height="600" fill="url(#b)"/>
-  <text x="400" y="310" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#4d5566">Your painting here</text>
+  <!-- PLACEHOLDER: replace with a photo of your painting and update profile.ts -->
+  <rect width="800" height="600" fill="#fff8ee"/>
+  <!-- moon over waves -->
+  <rect width="800" height="600" fill="#ece5f8"/>
+  <path d="M520 110a90 90 0 1 0 70 150 70 70 0 1 1-70-150z" fill="#f4c152" stroke="#22223b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M150 140l6 14 14 4-14 4-6 14-6-14-14-4 14-4zM300 90l4 10 10 3-10 3-4 10-4-10-10-3 10-3z" fill="#ffffff" stroke="#22223b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M0 380c60-40 120-40 180 0s120 40 180 0 120-40 180 0 120 40 260 0v220H0z" fill="#8ec5e8" stroke="#22223b" stroke-width="5"/>
+  <path d="M0 440c60-40 120-40 180 0s120 40 180 0 120-40 180 0 120 40 260 0v160H0z" fill="#2a9d8f" opacity=".75"/>
+  <rect x="250" y="510" width="300" height="52" rx="26" fill="#ffffff" stroke="#22223b" stroke-width="4"/>
+  <text x="400" y="545" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#22223b">your painting here</text>
 </svg>

@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-  <!-- PLACEHOLDER: replace with a photo of your painting (e.g. painting-2.jpg) and update profile.ts -->
-  <defs>
-    <radialGradient id="a" cx="30%" cy="35%" r="60%"><stop offset="0" stop-color="#f8c9b4"/><stop offset="1" stop-color="#f8c9b4" stop-opacity="0"/></radialGradient>
-    <radialGradient id="b" cx="70%" cy="65%" r="55%"><stop offset="0" stop-color="#fbe7c6"/><stop offset="1" stop-color="#fbe7c6" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="800" height="600" fill="#fbf8f3"/>
-  <rect width="800" height="600" fill="url(#a)"/>
-  <rect width="800" height="600" fill="url(#b)"/>
-  <text x="400" y="310" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#4d5566">Your painting here</text>
+  <!-- PLACEHOLDER: replace with a photo of your painting and update profile.ts -->
+  <rect width="800" height="600" fill="#fff8ee"/>
+  <!-- flower pot -->
+  <ellipse cx="400" cy="250" rx="230" ry="170" fill="#ffe3d8"/>
+  <path d="M400 330V190" stroke="#22223b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M400 280c-60-10-80-50-70-80 40 0 70 30 70 80zM400 250c50-10 70-50 60-80-36 4-60 34-60 80z" fill="#2a9d8f" stroke="#22223b" stroke-width="5" stroke-linejoin="round"/>
+  <g transform="translate(400 160)">
+    <circle r="22" cx="0" cy="-34" fill="#ff8a65" stroke="#22223b" stroke-width="5"/><circle r="22" cx="34" cy="0" fill="#ff8a65" stroke="#22223b" stroke-width="5"/>
+    <circle r="22" cx="0" cy="34" fill="#ff8a65" stroke="#22223b" stroke-width="5"/><circle r="22" cx="-34" cy="0" fill="#ff8a65" stroke="#22223b" stroke-width="5"/>
+    <circle r="22" fill="#f4c152" stroke="#22223b" stroke-width="5"/>
+  </g>
+  <path d="M320 330h160l-20 120h-120z" fill="#b8a1e3" stroke="#22223b" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="250" y="510" width="300" height="52" rx="26" fill="#ffffff" stroke="#22223b" stroke-width="4"/>
+  <text x="400" y="545" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#22223b">your painting here</text>
 </svg>

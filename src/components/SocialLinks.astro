@@ -1,6 +1,6 @@
 ---
 /**
- * SocialLinks.astro: LinkedIn and GitHub links.
+ * SocialLinks.astro: LinkedIn and GitHub as small sticker buttons.
  * Reused in the Hero and the Contact section.
  *
  * A link only appears once you replace "<ADD LINK>" in profile.ts
@@ -9,25 +9,19 @@
 import { person, isRealLink } from '../data/profile';
 
 const links = [
-  { label: 'LinkedIn', url: person.linkedin },
-  { label: 'GitHub', url: person.github },
+  { label: 'LinkedIn', url: person.linkedin, bg: 'bg-sky-soft' },
+  { label: 'GitHub', url: person.github, bg: 'bg-lilac-soft' },
 ].filter((link) => isRealLink(link.url));
 ---
 
 {
   links.length > 0 && (
-    <ul class="flex flex-wrap gap-4">
+    <ul class="flex flex-wrap gap-3">
       {links.map((link) => (
         <li>
           {/* rel="noopener noreferrer" is a safety habit for links opening a new tab */}
-          <a
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 font-medium text-accent underline-offset-4 hover:underline"
-          >
-            {link.label}
-            <span aria-hidden="true">↗</span>
+          <a href={link.url} target="_blank" rel="noopener noreferrer" class:list={['sticker-btn px-4 py-2 text-sm', link.bg]}>
+            {link.label} <span aria-hidden="true">↗</span>
             <span class="sr-only">(opens in a new tab)</span>
           </a>
         </li>

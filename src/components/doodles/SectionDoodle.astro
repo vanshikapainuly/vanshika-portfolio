@@ -1,0 +1,122 @@
+---
+/**
+ * SectionDoodle.astro: the small cartoon next to each section heading.
+ *
+ * Usage: <SectionDoodle name="rocket" />
+ *
+ * Same style as the hero: a colour fill nudged down-right, then an ink
+ * outline on top. Colours come from CSS variables (light/dark aware).
+ * Decorative only (aria-hidden).
+ */
+export type DoodleName = 'hello' | 'briefcase' | 'rocket' | 'toolbox' | 'trophy' | 'palette' | 'plane';
+
+interface Props {
+  name: DoodleName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<svg class:list={['sd', className]} viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  {
+    name === 'hello' && (
+      <g>
+        {/* speech bubble with a heart */}
+        <path class="f-sky" transform="translate(3 3)" d="M10 12h44a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H30l-12 10v-10h-8a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" />
+        <path class="o f-card" d="M10 12h44a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H30l-12 10v-10h-8a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" />
+        <path class="o f-coral" d="M32 38c-10-7-10-15-4-16 3 0 4 2 4 3 0-1 1-3 4-3 6 1 6 9-4 16z" />
+      </g>
+    )
+  }
+  {
+    name === 'briefcase' && (
+      <g>
+        <path class="o" d="M24 18v-4a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v4" />
+        <rect class="f-coral" x="8" y="18" width="48" height="36" rx="7" transform="translate(3 3)" />
+        <rect class="o f-card" x="8" y="18" width="48" height="36" rx="7" />
+        <path class="o" d="M8 32c16 6 32 6 48 0" />
+        <rect class="o f-mustard" x="27" y="30" width="10" height="8" rx="2" />
+      </g>
+    )
+  }
+  {
+    name === 'rocket' && (
+      <g>
+        <path class="o f-coral" d="M26 50c-2 6-1 10 2 12 1-4 3-6 4-8 1 2 3 4 4 8 3-2 4-6 2-12" />
+        <path class="f-mustard" transform="translate(3 3)" d="M32 4c10 8 14 20 12 34l-6 10H26l-6-10C18 24 22 12 32 4z" />
+        <path class="o f-card" d="M32 4c10 8 14 20 12 34l-6 10H26l-6-10C18 24 22 12 32 4z" />
+        <circle class="o f-sky" cx="32" cy="24" r="6" />
+        <path class="o f-teal" d="M20 38l-8 8 2 6 10-4M44 38l8 8-2 6-10-4" />
+      </g>
+    )
+  }
+  {
+    name === 'toolbox' && (
+      <g>
+        <path class="o" d="M24 22v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6" />
+        <rect class="f-teal" x="6" y="22" width="52" height="32" rx="6" transform="translate(3 3)" />
+        <rect class="o f-card" x="6" y="22" width="52" height="32" rx="6" />
+        <path class="o" d="M6 34h52" />
+        <rect class="o f-mustard" x="27" y="30" width="10" height="9" rx="2" />
+        {/* little wrench peeking out */}
+        <path class="o" d="M46 20l8-10M52 6c3 0 5 3 4 6l-4 0-2-3z" />
+      </g>
+    )
+  }
+  {
+    name === 'trophy' && (
+      <g>
+        <path class="o" d="M18 14H8c0 10 4 16 12 16M46 14h10c0 10-4 16-12 16" />
+        <path class="f-mustard" transform="translate(3 3)" d="M18 8h28v14c0 10-6 16-14 16s-14-6-14-16z" />
+        <path class="o f-card" d="M18 8h28v14c0 10-6 16-14 16s-14-6-14-16z" />
+        <path class="o" d="M32 38v8" />
+        <rect class="o f-lilac" x="20" y="46" width="24" height="10" rx="3" />
+        <path class="o thin f-coral" d="M32 14l2.5 5 5.5 1-4 4 1 5.5-5-2.5-5 2.5 1-5.5-4-4 5.5-1z" />
+      </g>
+    )
+  }
+  {
+    name === 'palette' && (
+      <g>
+        <path class="f-mustard" transform="translate(3 3)" d="M32 6C16 6 4 16 4 30c0 12 10 22 22 22 6 0 6-4 5-7s0-6 4-6h8c8 0 14-5 14-12C57 14 46 6 32 6z" />
+        <path class="o f-card" d="M32 6C16 6 4 16 4 30c0 12 10 22 22 22 6 0 6-4 5-7s0-6 4-6h8c8 0 14-5 14-12C57 14 46 6 32 6z" />
+        <circle class="o f-coral" cx="18" cy="24" r="4.5" />
+        <circle class="o f-sky" cx="30" cy="16" r="4.5" />
+        <circle class="o f-teal" cx="44" cy="20" r="4.5" />
+        <circle class="o f-lilac" cx="16" cy="38" r="4" />
+      </g>
+    )
+  }
+  {
+    name === 'plane' && (
+      <g>
+        <path class="o thin dash" d="M6 52c8-2 12-8 20-10" />
+        <path class="f-sky" transform="translate(3 3)" d="M58 8L6 28l18 6 4 18 8-12 12 8z" />
+        <path class="o f-card" d="M58 8L6 28l18 6 4 18 8-12 12 8z" />
+        <path class="o" d="M58 8L24 34M28 52l8-12" />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  /* No display rule here on purpose: it would override classes like `hidden`
+     passed in from outside. */
+  .o {
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+  .thin {
+    stroke-width: 2;
+  }
+  .dash {
+    stroke-dasharray: 3 5;
+  }
+  .f-card { fill: var(--card); }
+  .f-coral { fill: var(--coral); }
+  .f-mustard { fill: var(--mustard); }
+  .f-teal { fill: var(--teal); }
+  .f-lilac { fill: var(--lilac); }
+  .f-sky { fill: var(--sky); }
+</style>

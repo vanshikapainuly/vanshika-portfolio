@@ -1,34 +1,32 @@
 ---
 /**
- * Contact.astro: email (as a mailto link), social links and location.
+ * Contact.astro: a big colourful card with your email (mailto link),
+ * social links and a paper-plane doodle.
  * Your phone number is intentionally NOT shown anywhere on the site.
  */
 import Section from './Section.astro';
 import SocialLinks from './SocialLinks.astro';
+import SectionDoodle from './doodles/SectionDoodle.astro';
 import { person } from '../data/profile';
+
+const [emailUser, emailDomain] = person.email.split('@');
 ---
 
-<Section id="contact" title="Contact">
-  <div class="relative overflow-hidden rounded-3xl border border-line bg-card p-8 sm:p-12">
-    <!-- Soft wash in the corner, purely decorative -->
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 opacity-60 dark:opacity-30"
-      style="background: radial-gradient(circle, var(--wash-lilac) 0%, transparent 70%);"
-    >
-    </div>
+<Section id="contact" title="Say hi!" doodle="plane" colour="sky" blobSide="left">
+  <div class="sticker relative overflow-hidden rounded-[2rem] bg-sky-soft p-8 sm:p-12">
+    <!-- Big paper plane flying in the corner (decoration) -->
+    <SectionDoodle name="plane" class="pointer-events-none absolute -right-4 -bottom-4 hidden h-48 w-48 rotate-6 opacity-90 sm:block" />
 
-    <p class="relative max-w-xl text-lg">{person.contactNote}</p>
+    <p class="relative max-w-xl text-xl font-semibold">{person.contactNote}</p>
 
     <!-- mailto: opens the visitor's email app with your address filled in -->
-    <a
-      href={`mailto:${person.email}`}
-      class="relative mt-4 inline-block break-all font-display text-2xl font-semibold text-accent underline-offset-4 hover:underline sm:text-3xl"
-    >
-      {person.email}
+    <a href={`mailto:${person.email}`} class="sticker-btn relative mt-6 bg-coral text-[#22223b] sm:text-xl">
+      <span aria-hidden="true">✉️</span>
+      <!-- <wbr> lets a narrow phone screen wrap the address after the @, not mid-word -->
+      <span>{emailUser}@<wbr />{emailDomain}</span>
     </a>
 
-    <p class="relative mt-6 text-muted">{person.location}</p>
+    <p class="relative mt-6 text-muted">📍 {person.heroLocation}</p>
 
     <div class="relative mt-6">
       <SocialLinks />
