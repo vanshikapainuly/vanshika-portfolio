@@ -1,0 +1,23 @@
+---
+// TEMPORARY page (Step 1): only here to prove Astro + Tailwind work.
+// In Step 3 this is replaced by the real layout and sections.
+
+// Importing the stylesheet here makes Tailwind's classes available on this page.
+import '../styles/global.css';
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>Vanshika Painuly · Portfolio (setup check)</title>
+	</head>
+	<body class="min-h-screen grid place-items-center bg-slate-50 text-slate-800">
+		<main class="text-center">
+			<h1 class="text-4xl font-bold">Vanshika Painuly</h1>
+			<!-- If this line is styled (teal, larger text), Tailwind is working. -->
+			<p class="mt-2 text-lg text-teal-700">Astro + Tailwind are set up ✔</p>
+		</main>
+	</body>
+</html>
