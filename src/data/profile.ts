@@ -86,8 +86,8 @@ export const person = {
   title: 'Software Engineer: Backend · AI Agents & MCP · Automation',
   location: 'Dehradun, Uttarakhand, India (open to remote)',
   email: 'vanshikapainuly25@gmail.com',
-  linkedin: '<ADD LINK>',
-  github: '<ADD LINK>',
+  linkedin: 'https://www.linkedin.com/in/vanshika-painuly-94a220235',
+  github: 'https://github.com/vanshikapainuly',
   /** The file you put at public/resume.pdf */
   resumeUrl: '/resume.pdf',
 
