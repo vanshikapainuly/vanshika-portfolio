@@ -1,1 +1,116 @@
-@import "tailwindcss";
+/*
+ * global.css: site-wide styles.
+ *
+ * 1. Loads Tailwind.
+ * 2. Defines the colour palette for light and dark mode.
+ * 3. Registers the fonts and colours as Tailwind classes
+ *    (e.g. `bg-paper`, `text-ink`, `font-display`).
+ */
+
+@import 'tailwindcss';
+
+/*
+ * Dark mode is switched by adding the class "dark" to <html>
+ * (done by the theme toggle). This line tells Tailwind that
+ * `dark:` classes should apply whenever that class is present.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+ * Colour palette
+ * "Paper and ink" with soft watercolour accents. Every text colour below
+ * meets WCAG AA contrast (4.5:1 or better) on its background.
+ * ------------------------------------------------------------------------- */
+
+:root {
+  --paper: #fbf8f3; /* page background: warm off-white, like watercolour paper */
+  --card: #ffffff; /* cards and panels */
+  --ink: #1d2230; /* main text */
+  --muted: #4d5566; /* secondary text */
+  --line: #e7e1d8; /* borders */
+  --accent: #0f6e66; /* links, buttons (deep teal) */
+  --accent-soft: #d8efe9; /* chip / badge backgrounds */
+
+  /* Watercolour wash colours (used for the soft background blobs) */
+  --wash-peach: #f8c9b4;
+  --wash-lilac: #d6c8f0;
+  --wash-sky: #b9dcf0;
+}
+
+.dark {
+  --paper: #12151d;
+  --card: #1a1e29;
+  --ink: #ece9e4;
+  --muted: #aab1bf;
+  --line: #2c3240;
+  --accent: #6cd4c4;
+  --accent-soft: #1d3a3a;
+
+  --wash-peach: #7a3e2e;
+  --wash-lilac: #45386e;
+  --wash-sky: #1f4a63;
+}
+
+/*
+ * Make the variables above usable as Tailwind classes.
+ * `inline` means the class uses the variable directly, so it changes
+ * automatically when we switch between light and dark.
+ */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-wash-peach: var(--wash-peach);
+  --color-wash-lilac: var(--wash-lilac);
+  --color-wash-sky: var(--wash-sky);
+}
+
+@theme {
+  /* Body text: Inter. Headings: Fraunces (use the `font-display` class). */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+}
+
+/* ---------------------------------------------------------------------------
+ * Base styles
+ * ------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    /* Leave room for the sticky header when jumping to a section. */
+    scroll-padding-top: 5rem;
+    /* Tell the browser which built-in colours (scrollbars, form controls) to use. */
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink;
+  }
+
+  /* Clear, visible focus outline for keyboard users. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Smooth scrolling ONLY for people who haven't asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

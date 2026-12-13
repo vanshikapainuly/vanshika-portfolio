@@ -1,0 +1,44 @@
+---
+/**
+ * SEO.astro: everything search engines and social sites read from <head>.
+ *
+ * Used by BaseLayout. Each page can pass its own title/description;
+ * otherwise the defaults from profile.ts are used.
+ */
+import { site as siteInfo } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Social-share preview image, a path inside /public. */
+  image?: string;
+}
+
+const {
+  title = siteInfo.title,
+  description = siteInfo.description,
+  image = '/og-image.png',
+} = Astro.props;
+
+// Astro.site is only set once you add your real domain (see astro.config.mjs).
+// With it we can build full URLs, which social sites require.
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const imageUrl = Astro.site ? new URL(image, Astro.site).href : image;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+<!-- Open Graph: controls the preview card on LinkedIn, WhatsApp, Slack, etc. -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={imageUrl} />
+{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+
+<!-- Same idea for X / Twitter. -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />

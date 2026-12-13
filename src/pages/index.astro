@@ -1,26 +1,32 @@
 ---
-// TEMPORARY page (Step 1): only here to prove Astro + Tailwind work.
-// In Step 3 this is replaced by the real layout and sections.
+/**
+ * index.astro: the home page.
+ *
+ * Step 3: uses the real layout, but the sections below are still empty
+ * placeholders so the navigation links have somewhere to jump to.
+ * Steps 4–6 replace each one with its own component.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Importing the stylesheet here makes Tailwind's classes available on this page.
-import '../styles/global.css';
-// Step 2 check: read content from the single data file.
-import { person, projects } from '../data/profile';
+// Temporary list of sections (ids must match the links in Nav.astro).
+const sections = [
+  { id: 'about', title: 'About' },
+  { id: 'experience', title: 'Experience' },
+  { id: 'projects', title: 'Projects' },
+  { id: 'skills', title: 'Skills' },
+  { id: 'leadership', title: 'Leadership & Certifications' },
+  { id: 'beyond-code', title: 'Beyond Code' },
+  { id: 'contact', title: 'Contact' },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<title>Vanshika Painuly · Portfolio (setup check)</title>
-	</head>
-	<body class="min-h-screen grid place-items-center bg-slate-50 text-slate-800">
-		<main class="text-center">
-			<h1 class="text-4xl font-bold">{person.name}</h1>
-			<p class="mt-1 text-slate-600">{person.title}</p>
-			<!-- If this line is styled (teal, larger text), Tailwind is working. -->
-			<p class="mt-2 text-lg text-teal-700">Astro + Tailwind are set up ✔ · {projects.length} projects loaded from profile.ts</p>
-		</main>
-	</body>
-</html>
+<BaseLayout>
+  {
+    sections.map((section) => (
+      <section id={section.id} class="mx-auto flex min-h-[60vh] max-w-5xl flex-col justify-center px-5">
+        <h2 class="text-3xl font-semibold">{section.title}</h2>
+        <p class="mt-2 text-muted">Coming in the next steps.</p>
+      </section>
+    ))
+  }
+</BaseLayout>

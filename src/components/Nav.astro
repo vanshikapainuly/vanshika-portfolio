@@ -1,0 +1,110 @@
+---
+/**
+ * Nav.astro: the sticky header with section links, theme toggle and
+ * a mobile menu.
+ *
+ * Links start with "/#" (e.g. "/#about") so they also work from the
+ * project pages: they jump back to the home page at that section.
+ */
+import ThemeToggle from './ThemeToggle.astro';
+import { person } from '../data/profile';
+
+// Each `id` must match the id of a <section> on the home page.
+const links = [
+  { label: 'About', id: 'about' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Leadership', id: 'leadership' },
+  { label: 'Beyond Code', id: 'beyond-code' },
+  { label: 'Contact', id: 'contact' },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur">
+  <nav aria-label="Main" class="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
+    <!-- Your name doubles as a "back to top" link -->
+    <a href="/#top" class="font-display text-lg font-semibold text-ink hover:text-accent">
+      {person.name}
+    </a>
+
+    <div class="flex items-center gap-1">
+      <!-- Desktop links (hidden on small screens) -->
+      <ul class="hidden items-center gap-1 lg:flex">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={`/#${link.id}`}
+                class="rounded-md px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-accent"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <ThemeToggle />
+
+      <!-- Mobile menu button (hidden on large screens) -->
+      <button
+        type="button"
+        data-menu-button
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted hover:bg-accent-soft hover:text-accent lg:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu panel: hidden until the button is pressed -->
+  <div id="mobile-menu" class="hidden border-t border-line bg-paper lg:hidden">
+    <ul class="mx-auto flex max-w-5xl flex-col px-5 py-3">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={`/#${link.id}`}
+              class="block rounded-md px-3 py-3 font-medium text-ink hover:bg-accent-soft hover:text-accent"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<script>
+  // Open/close the mobile menu.
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const menu = document.getElementById('mobile-menu');
+
+  function setOpen(open: boolean) {
+    menu?.classList.toggle('hidden', !open);
+    button?.setAttribute('aria-expanded', String(open));
+    button?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  button?.addEventListener('click', () => {
+    setOpen(button.getAttribute('aria-expanded') !== 'true');
+  });
+
+  // Close the menu after choosing a link...
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+
+  // ...or when Escape is pressed (keyboard users), returning focus to the button.
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      button.focus();
+    }
+  });
+</script>

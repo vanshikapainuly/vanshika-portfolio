@@ -1,0 +1,74 @@
+---
+/**
+ * BaseLayout.astro: the frame around every page.
+ *
+ * It contains <head> (SEO, fonts, favicon, theme script), the skip link,
+ * the navigation, a <main> area for the page content and the footer.
+ *
+ * Usage in a page:
+ *   <BaseLayout title="Optional page title" description="Optional">
+ *     ...page content...
+ *   </BaseLayout>
+ */
+
+// Fonts (self-hosted). Importing them here makes them load on every page.
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces';
+import '../styles/global.css';
+
+import SEO from '../components/SEO.astro';
+import Nav from '../components/Nav.astro';
+import { person } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <SEO title={title} description={description} />
+
+    <!--
+      Theme script. `is:inline` keeps it inside <head> so it runs BEFORE the
+      page is drawn, which avoids a flash of the wrong theme.
+      Order: saved choice → otherwise the device's setting.
+    -->
+    <script is:inline>
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+  </head>
+
+  <body id="top" class="min-h-screen">
+    <!-- Skip link: lets keyboard users jump past the navigation. Visible only when focused. -->
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-paper"
+    >
+      Skip to content
+    </a>
+
+    <Nav />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="border-t border-line py-8 text-center text-sm text-muted">
+      <p>© {year} {person.name}. Built with Astro &amp; Tailwind CSS.</p>
+    </footer>
+  </body>
+</html>
