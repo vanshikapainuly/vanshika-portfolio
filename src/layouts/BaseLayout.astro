@@ -44,6 +44,10 @@ const year = new Date().getFullYear();
       Order: saved choice → otherwise the device's setting.
     -->
     <script is:inline>
+      // Mark that JavaScript is running. The fade-in CSS only hides
+      // sections when this class exists, so without JS nothing is hidden.
+      document.documentElement.classList.add('js');
+
       const saved = localStorage.getItem('theme');
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       if (saved === 'dark' || (!saved && prefersDark)) {
@@ -70,5 +74,26 @@ const year = new Date().getFullYear();
     <footer class="border-t border-line py-8 text-center text-sm text-muted">
       <p>© {year} {person.name}. Built with Astro &amp; Tailwind CSS.</p>
     </footer>
+
+    <script>
+      /*
+       * Fade-in on scroll. Elements with `data-reveal` get the class
+       * "is-visible" the first time they scroll into view; the CSS in
+       * global.css does the actual fade. If the visitor prefers reduced
+       * motion, the CSS never hides anything, so this has no visible effect.
+       */
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target); // animate only once
+            }
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px' }, // start a little before fully in view
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+    </script>
   </body>
 </html>

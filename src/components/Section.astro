@@ -6,6 +6,7 @@
  * Usage:
  *   <Section id="about" title="About">...content...</Section>
  *
+ * `data-reveal` makes the section fade in on scroll (see BaseLayout).
  * `aria-labelledby` links the section to its heading, so screen readers
  * announce "About, region" when entering it.
  */
@@ -17,7 +18,7 @@ interface Props {
 const { id, title } = Astro.props;
 ---
 
-<section id={id} aria-labelledby={`${id}-heading`} class="mx-auto max-w-5xl px-5 py-20 sm:py-24">
+<section id={id} aria-labelledby={`${id}-heading`} data-reveal class="mx-auto max-w-5xl px-5 py-20 sm:py-24">
   <h2 id={`${id}-heading`} class="text-3xl font-semibold sm:text-4xl">
     {title}
     <!-- A short painted-looking underline under every heading -->
