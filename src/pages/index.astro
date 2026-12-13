@@ -2,16 +2,17 @@
 /**
  * index.astro: the home page.
  *
- * Step 3: uses the real layout, but the sections below are still empty
- * placeholders so the navigation links have somewhere to jump to.
- * Steps 4–6 replace each one with its own component.
+ * It just stacks the section components in order. To change the order
+ * of sections, move the lines below around.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
 
-// Temporary list of sections (ids must match the links in Nav.astro).
-const sections = [
-  { id: 'about', title: 'About' },
-  { id: 'experience', title: 'Experience' },
+// Sections not built yet (Steps 5–6). Each is replaced by its own component.
+const comingSoon = [
   { id: 'projects', title: 'Projects' },
   { id: 'skills', title: 'Skills' },
   { id: 'leadership', title: 'Leadership & Certifications' },
@@ -21,12 +22,15 @@ const sections = [
 ---
 
 <BaseLayout>
+  <Hero />
+  <About />
+  <Experience />
+
   {
-    sections.map((section) => (
-      <section id={section.id} class="mx-auto flex min-h-[60vh] max-w-5xl flex-col justify-center px-5">
-        <h2 class="text-3xl font-semibold">{section.title}</h2>
-        <p class="mt-2 text-muted">Coming in the next steps.</p>
-      </section>
+    comingSoon.map((section) => (
+      <Section id={section.id} title={section.title}>
+        <p class="text-muted">Coming in the next steps.</p>
+      </Section>
     ))
   }
 </BaseLayout>

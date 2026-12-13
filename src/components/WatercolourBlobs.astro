@@ -1,0 +1,31 @@
+---
+/**
+ * WatercolourBlobs.astro: soft colour washes behind the hero,
+ * a nod to watercolour painting.
+ *
+ * Pure decoration: `aria-hidden` hides it from screen readers and
+ * `pointer-events-none` means it can never block a click.
+ *
+ * Each blob is a radial gradient that fades to transparent, which looks
+ * soft without the expensive CSS `blur()` filter (better performance).
+ * The odd border-radius values give the blobs an uneven, painted outline.
+ */
+---
+
+<div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+  <div
+    class="absolute -left-24 -top-24 h-[26rem] w-[26rem] opacity-70 dark:opacity-40"
+    style="background: radial-gradient(circle at 40% 40%, var(--wash-sky) 0%, transparent 68%); border-radius: 58% 42% 63% 37% / 45% 55% 45% 55%;"
+  >
+  </div>
+  <div
+    class="absolute -right-20 top-10 h-[22rem] w-[22rem] opacity-70 dark:opacity-40"
+    style="background: radial-gradient(circle at 50% 50%, var(--wash-lilac) 0%, transparent 68%); border-radius: 40% 60% 45% 55% / 60% 40% 60% 40%;"
+  >
+  </div>
+  <div
+    class="absolute -bottom-28 left-1/3 h-[20rem] w-[24rem] opacity-60 dark:opacity-35"
+    style="background: radial-gradient(circle at 50% 50%, var(--wash-peach) 0%, transparent 70%); border-radius: 55% 45% 40% 60% / 50% 60% 40% 50%;"
+  >
+  </div>
+</div>

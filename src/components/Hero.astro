@@ -1,0 +1,57 @@
+---
+/**
+ * Hero.astro: the first thing visitors see.
+ * Name, title, intro line, location and the main buttons.
+ */
+import WatercolourBlobs from './WatercolourBlobs.astro';
+import SocialLinks from './SocialLinks.astro';
+import { person } from '../data/profile';
+---
+
+<!-- `relative` + `isolate` keep the blobs (z-index -10) inside this section -->
+<section aria-labelledby="hero-heading" class="relative isolate">
+  <WatercolourBlobs />
+
+  <div class="mx-auto flex min-h-[85vh] max-w-5xl flex-col justify-center px-5 py-24">
+    <p class="font-medium text-accent">Hi, I'm</p>
+
+    <h1 id="hero-heading" class="mt-2 text-5xl font-semibold tracking-tight sm:text-7xl">
+      {person.name}
+    </h1>
+
+    <p class="mt-4 text-lg font-medium text-muted sm:text-xl">{person.title}</p>
+
+    <p class="mt-6 max-w-2xl text-xl leading-relaxed sm:text-2xl">{person.intro}</p>
+
+    <p class="mt-6 flex items-center gap-2 text-muted">
+      <!-- Map-pin icon (decorative) -->
+      <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path>
+        <circle cx="12" cy="10" r="2.5"></circle>
+      </svg>
+      {person.location}
+    </p>
+
+    <!-- Main actions -->
+    <div class="mt-10 flex flex-wrap items-center gap-4">
+      <!-- `download` asks the browser to save the file instead of opening it -->
+      <a
+        href={person.resumeUrl}
+        download
+        class="rounded-full bg-accent px-6 py-3 font-semibold text-paper shadow-sm transition hover:opacity-90"
+      >
+        Download Resume
+      </a>
+      <a
+        href="#contact"
+        class="rounded-full border border-accent px-6 py-3 font-semibold text-accent transition hover:bg-accent-soft"
+      >
+        Get in touch
+      </a>
+    </div>
+
+    <div class="mt-8">
+      <SocialLinks />
+    </div>
+  </div>
+</section>

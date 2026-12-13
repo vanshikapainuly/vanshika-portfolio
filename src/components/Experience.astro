@@ -1,0 +1,39 @@
+---
+/**
+ * Experience.astro: a vertical timeline of your jobs.
+ * Each entry comes from the `experience` list in profile.ts (newest first).
+ *
+ * It's an ordered list (<ol>) because the order matters; screen readers
+ * announce "list, 2 items", which helps people navigate.
+ */
+import Section from './Section.astro';
+import { experience } from '../data/profile';
+---
+
+<Section id="experience" title="Experience">
+  <!-- The left border is the timeline's vertical line -->
+  <ol class="relative ml-2 space-y-12 border-l-2 border-line">
+    {
+      experience.map((job) => (
+        <li class="relative pl-8">
+          {/* The dot on the line, filled with a watercolour gradient */}
+          <span
+            aria-hidden="true"
+            class="absolute -left-[0.6rem] top-1.5 h-4 w-4 rounded-full border-2 border-paper bg-linear-to-br from-wash-sky to-wash-lilac ring-2 ring-accent"
+          />
+
+          <h3 class="text-xl font-semibold">
+            {job.role} <span class="text-accent">· {job.company}</span>
+          </h3>
+          <p class="mt-1 text-sm font-medium text-muted">{job.period}</p>
+
+          <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed marker:text-accent">
+            {job.points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+</Section>
