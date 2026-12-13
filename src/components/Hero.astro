@@ -1,57 +1,95 @@
 ---
 /**
  * Hero.astro: the first thing visitors see.
- * Name, title, intro line, location and the main buttons.
+ * Kept simple on purpose: greeting, title, location, buttons,
+ * and a cartoon doodle scene on the right.
  */
 import WatercolourBlobs from './WatercolourBlobs.astro';
-import SocialLinks from './SocialLinks.astro';
-import { person } from '../data/profile';
+import HeroDoodle from './doodles/HeroDoodle.astro';
+import { person, isRealLink } from '../data/profile';
 ---
 
 <!-- `relative` + `isolate` keep the blobs (z-index -10) inside this section -->
-<section aria-labelledby="hero-heading" class="relative isolate">
+<section aria-labelledby="hero-heading" class="relative isolate overflow-hidden">
   <WatercolourBlobs />
 
-  <div class="mx-auto flex min-h-[85vh] max-w-5xl flex-col justify-center px-5 py-24">
-    <p class="font-medium text-accent">Hi, I'm</p>
+  <div class="mx-auto grid min-h-[88vh] max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-[1.05fr_1fr] md:py-20">
+    <!-- Text side -->
+    <div>
+      <h1 id="hero-heading" class="hero-name text-5xl leading-[1.05] font-bold sm:text-7xl">
+        {person.heroGreeting}
+        <!-- Waving hand: decorative, so hidden from screen readers -->
+        <span aria-hidden="true" class="wave ml-2 inline-block">👋</span>
+      </h1>
 
-    <h1 id="hero-heading" class="mt-2 text-5xl font-semibold tracking-tight sm:text-7xl">
-      {person.name}
-    </h1>
+      <!-- Title as a colourful sticker -->
+      <p class="sticker mt-6 inline-block -rotate-1 rounded-2xl bg-mustard px-5 py-2 text-xl font-semibold text-[#22223b] sm:text-2xl">
+        {person.heroTitle}
+      </p>
 
-    <p class="mt-4 text-lg font-medium text-muted sm:text-xl">{person.title}</p>
+      <p class="mt-6 flex items-center gap-2 text-lg text-muted">
+        <svg class="h-5 w-5 shrink-0 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path>
+          <circle cx="12" cy="10" r="2.5"></circle>
+        </svg>
+        {person.heroLocation}
+      </p>
 
-    <p class="mt-6 max-w-2xl text-xl leading-relaxed sm:text-2xl">{person.intro}</p>
+      <!-- Buttons -->
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <!-- `download` asks the browser to save the file instead of opening it -->
+        <a href={person.resumeUrl} download class="sticker-btn bg-teal text-[#22223b]">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+          Download Resume
+        </a>
+        <a href="#contact" class="sticker-btn bg-coral-soft">Say hi ✉️</a>
+      </div>
 
-    <p class="mt-6 flex items-center gap-2 text-muted">
-      <!-- Map-pin icon (decorative) -->
-      <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path>
-        <circle cx="12" cy="10" r="2.5"></circle>
-      </svg>
-      {person.location}
-    </p>
-
-    <!-- Main actions -->
-    <div class="mt-10 flex flex-wrap items-center gap-4">
-      <!-- `download` asks the browser to save the file instead of opening it -->
-      <a
-        href={person.resumeUrl}
-        download
-        class="rounded-full bg-accent px-6 py-3 font-semibold text-paper shadow-sm transition hover:opacity-90"
-      >
-        Download Resume
-      </a>
-      <a
-        href="#contact"
-        class="rounded-full border border-accent px-6 py-3 font-semibold text-accent transition hover:bg-accent-soft"
-      >
-        Get in touch
-      </a>
+      <!-- Social links as small labelled stickers -->
+      <ul class="mt-8 flex flex-wrap gap-3">
+        {
+          [
+            { label: 'LinkedIn', url: person.linkedin, bg: 'bg-sky-soft' },
+            { label: 'GitHub', url: person.github, bg: 'bg-lilac-soft' },
+          ]
+            .filter((link) => isRealLink(link.url))
+            .map((link) => (
+              <li>
+                <a href={link.url} target="_blank" rel="noopener noreferrer" class:list={['sticker-btn px-4 py-2 text-sm', link.bg]}>
+                  {link.label} <span aria-hidden="true">↗</span>
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
+              </li>
+            ))
+        }
+      </ul>
     </div>
 
-    <div class="mt-8">
-      <SocialLinks />
+    <!-- Doodle side -->
+    <div class="mx-auto w-full max-w-md md:max-w-none">
+      <HeroDoodle />
     </div>
   </div>
 </section>
+
+<style>
+  /* Playful Fraunces: SOFT = rounder letters, WONK = quirky leaning letters */
+  .hero-name {
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  }
+
+  /* The 👋 waves twice when the page loads, only if motion is OK */
+  @media (prefers-reduced-motion: no-preference) {
+    .wave {
+      transform-origin: 70% 70%;
+      animation: wave 1.6s ease-in-out 0.4s 2;
+    }
+  }
+  @keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(16deg); }
+    40% { transform: rotate(-8deg); }
+    60% { transform: rotate(14deg); }
+    80% { transform: rotate(-4deg); }
+  }
+</style>

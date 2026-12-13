@@ -1,0 +1,128 @@
+---
+/**
+ * HeroDoodle.astro: the cartoon scene on the right of the hero.
+ * A smiling laptop, a waving robot, a coffee mug, a paint palette,
+ * a cloud and sparkles. All hand-drawn as SVG (original artwork).
+ *
+ * Style trick: each shape is drawn twice. First a colour fill nudged a few
+ * pixels down-right, then the ink outline on top. The small offset gives
+ * a printed-cartoon look.
+ *
+ * Colours come from CSS variables, so the doodle follows light/dark mode.
+ * aria-hidden: purely decorative, screen readers skip it.
+ */
+---
+
+<svg class="doodle" viewBox="0 0 520 460" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Soft sunny blob behind everything -->
+  <path class="f-mustard-soft blob" d="M262 40c92-6 190 46 214 140 24 96-30 214-140 236-108 22-232-10-282-98C4 230 40 120 110 76c44-28 96-34 152-36z" />
+
+  <!-- Cloud (top right) -->
+  <g transform="translate(330 46)">
+    <path class="f-sky" transform="translate(5 5)" d="M18 62c-14 0-20-18-8-26-4-18 16-30 30-20 6-18 34-22 44-4 16-6 32 6 28 22 14 4 14 26-2 28z" />
+    <path class="o" d="M18 62c-14 0-20-18-8-26-4-18 16-30 30-20 6-18 34-22 44-4 16-6 32 6 28 22 14 4 14 26-2 28z" />
+    <path class="o dot" d="M52 40v1M76 40v1" />
+    <path class="o" d="M56 49c5 5 13 5 18 0" />
+  </g>
+
+  <!-- Laptop (centre) -->
+  <g transform="translate(150 150)">
+    <rect class="f-sky-soft" x="26" y="6" width="190" height="128" rx="16" transform="translate(6 6)" />
+    <rect class="o fill-card" x="26" y="6" width="190" height="128" rx="16" />
+    <!-- happy face on the screen -->
+    <path class="o dot" d="M96 58v2M146 58v2" />
+    <path class="o" d="M106 82c10 12 30 12 40 0" />
+    <ellipse class="f-coral" cx="82" cy="78" rx="10" ry="6" opacity=".7" />
+    <ellipse class="f-coral" cx="170" cy="78" rx="10" ry="6" opacity=".7" />
+    <!-- </> on the screen -->
+    <path class="o thin s-teal" d="M50 28l-8 8 8 8M66 28l8 8-8 8M62 24l-8 24" />
+    <!-- keyboard base -->
+    <path class="f-lilac" transform="translate(5 5)" d="M0 140h242l-16 22H16z" />
+    <path class="o fill-card" d="M0 140h242l-16 22H16z" />
+    <path class="o thin" d="M104 151h34" />
+  </g>
+
+  <!-- Robot (left), waving -->
+  <g transform="translate(36 196)">
+    <path class="o" d="M52 36V18" />
+    <circle class="o f-coral" cx="52" cy="12" r="8" />
+    <rect class="f-lilac" x="16" y="38" width="72" height="58" rx="16" transform="translate(5 5)" />
+    <rect class="o fill-card" x="16" y="38" width="72" height="58" rx="16" />
+    <circle class="o fill-card" cx="38" cy="64" r="8" /><circle class="f-ink" cx="40" cy="65" r="3" />
+    <circle class="o fill-card" cx="66" cy="64" r="8" /><circle class="f-ink" cx="68" cy="65" r="3" />
+    <path class="o" d="M40 82c8 6 16 6 24 0" />
+    <rect class="o f-mustard" x="26" y="102" width="52" height="42" rx="10" />
+    <text class="f-ink label" x="52" y="129" text-anchor="middle">MCP</text>
+    <!-- left arm down, right arm waving -->
+    <path class="o" d="M26 114l-14 14" />
+    <path class="o" d="M78 112l16-22" />
+    <circle class="o fill-card" cx="98" cy="84" r="7" />
+    <path class="o thin s-teal" d="M106 70c4 2 6 6 6 10M114 62c6 4 8 10 8 16" />
+  </g>
+
+  <!-- Coffee mug (right) -->
+  <g transform="translate(398 262)">
+    <path class="o thin s-muted" d="M24 6c-6 8 6 12 0 20M44 2c-6 8 6 12 0 20" />
+    <path class="f-coral" transform="translate(5 5)" d="M8 34h56v46c0 10-8 16-16 16H24c-8 0-16-6-16-16z" />
+    <path class="o fill-card" d="M8 34h56v46c0 10-8 16-16 16H24c-8 0-16-6-16-16z" />
+    <path class="o" d="M64 46c14 0 16 22 0 22" />
+    <path class="o f-coral" d="M30 60c-6-6 2-14 6-8 4-6 12 2 6 8l-6 6z" />
+  </g>
+
+  <!-- Paint palette + brush (bottom) -->
+  <g transform="translate(176 340)">
+    <path class="f-mustard" transform="translate(6 6)" d="M70 4C30 4 2 26 2 52c0 24 24 42 56 42 16 0 16-12 12-20s0-14 10-14h20c22 0 34-12 34-28C134 14 106 4 70 4z" />
+    <path class="o fill-card" d="M70 4C30 4 2 26 2 52c0 24 24 42 56 42 16 0 16-12 12-20s0-14 10-14h20c22 0 34-12 34-28C134 14 106 4 70 4z" />
+    <circle class="o f-coral" cx="34" cy="40" r="9" />
+    <circle class="o f-sky" cx="62" cy="24" r="9" />
+    <circle class="o f-teal" cx="96" cy="26" r="9" />
+    <circle class="o f-lilac" cx="32" cy="70" r="8" />
+    <!-- brush -->
+    <path class="o" d="M150 84l56-62" />
+    <path class="o f-coral" d="M144 90l8-8 8 7-8 8c-6 6-16 8-16 8s2-10 8-15z" />
+  </g>
+
+  <!-- Sparkles, stars and a heart -->
+  <path class="o s-teal" d="M120 84v20M110 94h20" />
+  <path class="o s-coral" d="M470 210v16M462 218h16" />
+  <path class="o s-mustard" d="M58 420v14M51 427h14" />
+  <path class="o thin f-mustard" d="M300 26l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" />
+  <path class="o thin f-coral" d="M440 420c-6-6 2-14 7-8 5-6 13 2 7 8l-7 7z" />
+</svg>
+
+<style>
+  .doodle {
+    width: 100%;
+    height: auto;
+  }
+  /* o = outline in ink colour */
+  .o {
+    stroke: var(--ink);
+    stroke-width: 3.5;
+  }
+  .thin {
+    stroke-width: 2.5;
+  }
+  .dot {
+    stroke-width: 7;
+  }
+  .label {
+    font: 800 15px 'Inter Variable', sans-serif;
+    stroke: none;
+  }
+  .fill-card { fill: var(--card); }
+  .f-ink { fill: var(--ink); }
+  .f-coral { fill: var(--coral); }
+  .f-mustard { fill: var(--mustard); }
+  .f-mustard-soft { fill: var(--mustard-soft); }
+  /* In dark mode the mustard tint looks muddy, so the big blob turns lilac. */
+  :global(.dark) .blob { fill: var(--lilac-soft); }
+  .f-teal { fill: var(--teal); }
+  .f-lilac { fill: var(--lilac); }
+  .f-sky { fill: var(--sky); }
+  .f-sky-soft { fill: var(--sky-soft); }
+  .s-teal { stroke: var(--teal); }
+  .s-coral { stroke: var(--coral); }
+  .s-mustard { stroke: var(--mustard); }
+  .s-muted { stroke: var(--muted); }
+</style>

@@ -17,48 +17,67 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------------------------------------------------------------------------
- * Colour palette
- * "Paper and ink" with soft watercolour accents. Every text colour below
- * meets WCAG AA contrast (4.5:1 or better) on its background.
+ * Colour palette: "Sunny watercolour"
+ *
+ * Each colour comes in three versions:
+ *   --coral        bright fill   (doodles, blobs, big shapes)
+ *   --coral-soft   pale tint     (card and chip backgrounds)
+ *   --coral-ink    dark version  (text, checked for WCAG AA contrast: 5:1 or better)
  * ------------------------------------------------------------------------- */
 
 :root {
-  --paper: #fbf8f3; /* page background: warm off-white, like watercolour paper */
-  --card: #ffffff; /* cards and panels */
-  --ink: #1d2230; /* main text */
-  --muted: #4d5566; /* secondary text */
-  --line: #e7e1d8; /* borders */
-  --accent: #0f6e66; /* links, buttons (deep teal) */
-  --accent-soft: #d8efe9; /* chip / badge backgrounds */
-  --progress: #8a3a12; /* "In progress" badge text */
-  --progress-soft: #fce5d8; /* "In progress" badge background */
+  --paper: #fff8ee; /* page background: warm cream, like watercolour paper */
+  --card: #ffffff;
+  --ink: #22223b; /* main text + doodle outlines */
+  --muted: #55546b; /* secondary text */
+  --line: #efe4d3; /* very soft borders (used sparingly) */
 
-  /* Watercolour wash colours (used for the soft background blobs) */
-  --wash-peach: #f8c9b4;
-  --wash-lilac: #d6c8f0;
-  --wash-sky: #b9dcf0;
+  --coral: #ff8a65;
+  --coral-soft: #ffe3d8;
+  --coral-ink: #a63d1f;
+  --mustard: #f4c152;
+  --mustard-soft: #fdf0cc;
+  --mustard-ink: #7a5500;
+  --teal: #2a9d8f;
+  --teal-soft: #d5f0ec;
+  --teal-ink: #1e6b63;
+  --lilac: #b8a1e3;
+  --lilac-soft: #ece5f8;
+  --lilac-ink: #5b3f99;
+  --sky: #8ec5e8;
+  --sky-soft: #ddeef9;
+  --sky-ink: #1f5f8b;
 }
 
 .dark {
-  --paper: #12151d;
-  --card: #1a1e29;
-  --ink: #ece9e4;
-  --muted: #aab1bf;
-  --line: #2c3240;
-  --accent: #6cd4c4;
-  --accent-soft: #1d3a3a;
-  --progress: #f8c7ab;
-  --progress-soft: #46291d;
+  --paper: #1b1b2f;
+  --card: #26263f;
+  --ink: #f6f1e7;
+  --muted: #bdbbd0;
+  --line: #34344f;
 
-  --wash-peach: #7a3e2e;
-  --wash-lilac: #45386e;
-  --wash-sky: #1f4a63;
+  --coral: #e07a5f;
+  --coral-soft: #4a2c2a;
+  --coral-ink: #ffa98c;
+  --mustard: #d9a93a;
+  --mustard-soft: #463a1c;
+  --mustard-ink: #f7cf73;
+  --teal: #2a9d8f;
+  --teal-soft: #1c3d3b;
+  --teal-ink: #6fd3c3;
+  --lilac: #9a86c9;
+  --lilac-soft: #352d4e;
+  --lilac-ink: #c9b6f0;
+  --sky: #6fa8d0;
+  --sky-soft: #1e3549;
+  --sky-ink: #9ccdf0;
 }
 
 /*
- * Make the variables above usable as Tailwind classes.
- * `inline` means the class uses the variable directly, so it changes
- * automatically when we switch between light and dark.
+ * Make the variables above usable as Tailwind classes, e.g.
+ * `bg-coral-soft`, `text-teal-ink`, `fill-mustard`.
+ * `inline` means the class uses the variable directly, so it switches
+ * automatically between light and dark mode.
  */
 @theme inline {
   --color-paper: var(--paper);
@@ -66,13 +85,31 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-progress: var(--progress);
-  --color-progress-soft: var(--progress-soft);
-  --color-wash-peach: var(--wash-peach);
-  --color-wash-lilac: var(--wash-lilac);
-  --color-wash-sky: var(--wash-sky);
+
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-coral-ink: var(--coral-ink);
+  --color-mustard: var(--mustard);
+  --color-mustard-soft: var(--mustard-soft);
+  --color-mustard-ink: var(--mustard-ink);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-teal-ink: var(--teal-ink);
+  --color-lilac: var(--lilac);
+  --color-lilac-soft: var(--lilac-soft);
+  --color-lilac-ink: var(--lilac-ink);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-sky-ink: var(--sky-ink);
+
+  /* Older names still used by some components; they point at the new palette. */
+  --color-accent: var(--teal-ink);
+  --color-accent-soft: var(--teal-soft);
+  --color-progress: var(--coral-ink);
+  --color-progress-soft: var(--coral-soft);
+  --color-wash-peach: var(--coral-soft);
+  --color-wash-lilac: var(--lilac-soft);
+  --color-wash-sky: var(--sky-soft);
 }
 
 @theme {
@@ -104,11 +141,13 @@
   h2,
   h3 {
     @apply font-display text-ink;
+    /* SOFT = rounder letters, WONK = quirky leaning letters: the cartoon feel */
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
   }
 
   /* Clear, visible focus outline for keyboard users. */
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 3px solid var(--teal);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -118,6 +157,34 @@
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * "Sticker" style: ink outline + a small offset cartoon shadow.
+ * Used for buttons and cards, e.g. <a class="sticker bg-mustard">.
+ * ------------------------------------------------------------------------- */
+
+/* @utility registers these as real Tailwind classes (so they work with
+   hover:, md: etc. and can be combined inside @apply). */
+@utility sticker {
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* Buttons lift a little on hover and "press" when clicked. */
+@utility sticker-btn {
+  @apply sticker inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold text-ink;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  &:hover {
+    transform: translate(-1px, -2px);
+  }
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 

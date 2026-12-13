@@ -91,9 +91,10 @@ export const person = {
   /** The file you put at public/resume.pdf */
   resumeUrl: '/resume.pdf',
 
-  /** The big line in the hero section. */
-  intro:
-    'I build backend systems and AI-agent tools: MCP servers, Claude-powered workflows and automation that save people hours.',
+  /** Hero (top of the page): kept short on purpose. */
+  heroGreeting: "Hi, I'm Vanshika",
+  heroTitle: 'Software Engineer',
+  heroLocation: 'Dehradun, India · open to remote',
 
   /** Short line above your email in the Contact section. */
   contactNote: 'The best way to reach me is by email.',

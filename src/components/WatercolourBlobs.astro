@@ -10,22 +10,24 @@
  * soft without the expensive CSS `blur()` filter (better performance).
  * The odd border-radius values give the blobs an uneven, painted outline.
  */
+const blob = (colour: string) =>
+  `background: radial-gradient(circle at 50% 50%, ${colour} 0%, transparent 68%);`;
 ---
 
 <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
   <div
-    class="absolute -left-24 -top-24 h-[26rem] w-[26rem] opacity-70 dark:opacity-40"
-    style="background: radial-gradient(circle at 40% 40%, var(--wash-sky) 0%, transparent 68%); border-radius: 58% 42% 63% 37% / 45% 55% 45% 55%;"
+    class="absolute -left-32 -top-32 h-[30rem] w-[30rem] opacity-45 dark:opacity-30"
+    style={blob('var(--sky)') + ' border-radius: 58% 42% 63% 37% / 45% 55% 45% 55%;'}
   >
   </div>
   <div
-    class="absolute -right-20 top-10 h-[22rem] w-[22rem] opacity-70 dark:opacity-40"
-    style="background: radial-gradient(circle at 50% 50%, var(--wash-lilac) 0%, transparent 68%); border-radius: 40% 60% 45% 55% / 60% 40% 60% 40%;"
+    class="absolute -right-24 -top-10 h-[26rem] w-[26rem] opacity-40 dark:opacity-25"
+    style={blob('var(--lilac)') + ' border-radius: 40% 60% 45% 55% / 60% 40% 60% 40%;'}
   >
   </div>
   <div
-    class="absolute -bottom-28 left-1/3 h-[20rem] w-[24rem] opacity-60 dark:opacity-35"
-    style="background: radial-gradient(circle at 50% 50%, var(--wash-peach) 0%, transparent 70%); border-radius: 55% 45% 40% 60% / 50% 60% 40% 50%;"
+    class="absolute bottom-0 left-1/4 h-[22rem] w-[30rem] opacity-40 dark:opacity-25"
+    style={blob('var(--coral)') + ' border-radius: 55% 45% 40% 60% / 50% 60% 40% 50%;'}
   >
   </div>
 </div>
