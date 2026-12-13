@@ -26,6 +26,7 @@ Other commands:
 | `npm run build`    | Builds the final website into the `dist/` folder                      |
 | `npm run preview`  | Serves the built `dist/` folder locally, to check it before deploying |
 | `npm run og-image` | Regenerates the social-share image (see below)                        |
+| `npm run resume`   | Regenerates `public/resume.pdf` from `scripts/resume/resume.html`     |
 
 ---
 
@@ -42,7 +43,7 @@ Edit it, save, and the site updates. You don't need to touch the components.
 | Skills, certifications, leadership            | `skills`, `certifications`, `leadership` in `profile.ts`       |
 | Paintings and poems                           | `paintings`, `poems` in `profile.ts` + images in `public/images/beyond-code/` |
 | Project write-ups (Problem, Solution, ...)    | `src/content/projects/<slug>.md`                               |
-| Resume                                        | Put your file at `public/resume.pdf`                           |
+| Resume                                        | `scripts/resume/resume.html`, then run `npm run resume`        |
 | Domain (for SEO and sitemap)                  | `site.url` in `profile.ts`                                     |
 | Colours                                       | Top of `src/styles/global.css`                                 |
 | Social-share image                            | `scripts/og-image.svg`, then run `npm run og-image`            |
@@ -56,6 +57,22 @@ written, and so on. Search the project for `<ADD` to find everything still to fi
 
 In the project Markdown files, placeholders look like `> ✏️ **To add:** ...`. Replace those lines
 with your own text.
+
+### Updating the resume
+
+The resume PDF is generated from an HTML page, so it uses the same fonts, colours and doodles as the site.
+
+1. Edit the text in `scripts/resume/resume.html`. It's plain HTML; each section is clearly marked.
+2. Run `npm run resume`. This opens the page in a hidden browser and saves `public/resume.pdf`.
+   If the content no longer fits on one A4 page, it stops and tells you, so trim some text.
+3. Commit both files.
+
+**Never add your phone number**: the resume is publicly downloadable from the site.
+
+The first time on a new computer, download the hidden browser once with `npx playwright install chromium`
+(about 150 MB, stored outside the project).
+
+> Tip: `profile.ts` (the website) and `resume.html` are separate. When you change one, update the other.
 
 ### Adding a new project
 
@@ -79,7 +96,7 @@ stops with a message telling you which file to create.
 
 ```
 public/                    Files served as-is (favicon, resume, images, share image)
-scripts/                   Social-share image source + generator script
+scripts/                   Generators: share image (og-image) and resume (resume/resume.html)
 src/
   data/profile.ts          ⭐ All site content
   content/projects/*.md    Project write-ups (one per project)
@@ -166,8 +183,8 @@ Also free, but needs a little more setup:
 
 ## 6. Before you share it: checklist
 
-- [ ] `public/resume.pdf` added
-- [ ] LinkedIn and GitHub URLs in `profile.ts`
+- [x] `public/resume.pdf` generated (no phone number)
+- [x] LinkedIn and GitHub URLs in `profile.ts`
 - [ ] Project GitHub/demo links (or leave them as placeholders: they stay hidden)
 - [ ] Pitches for Bus PS and QR File Share
 - [ ] Project write-ups in `src/content/projects/`

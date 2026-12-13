@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "og-image": "node scripts/make-og-image.mjs"
+    "og-image": "node scripts/make-og-image.mjs",
+    "resume": "node scripts/make-resume.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -21,6 +22,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "playwright": "^1.66.0",
     "sharp": "^0.35.6"
   }
 }
