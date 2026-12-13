@@ -257,10 +257,14 @@ export const poems: Poem[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Helper: is this a real link, or still a "<ADD LINK>" placeholder?
-// Components use this to hide buttons whose link hasn't been added yet.
+// Helpers: is this text still a "<ADD ...>" placeholder (or empty)?
+// Components use these to hide things you haven't filled in yet.
 // ---------------------------------------------------------------------------
 
+export function isPlaceholder(text: string): boolean {
+  return text.trim() === '' || text.includes('<ADD');
+}
+
 export function isRealLink(url: string): boolean {
-  return url.trim() !== '' && !url.includes('<');
+  return !isPlaceholder(url);
 }

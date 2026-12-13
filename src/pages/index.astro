@@ -10,11 +10,11 @@ import Section from '../components/Section.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Skills from '../components/Skills.astro';
 
-// Sections not built yet (Steps 5–6). Each is replaced by its own component.
+// Sections not built yet (Step 6). Each is replaced by its own component.
 const comingSoon = [
-  { id: 'projects', title: 'Projects' },
-  { id: 'skills', title: 'Skills' },
   { id: 'leadership', title: 'Leadership & Certifications' },
   { id: 'beyond-code', title: 'Beyond Code' },
   { id: 'contact', title: 'Contact' },
@@ -25,6 +25,8 @@ const comingSoon = [
   <Hero />
   <About />
   <Experience />
+  <Projects />
+  <Skills />
 
   {
     comingSoon.map((section) => (

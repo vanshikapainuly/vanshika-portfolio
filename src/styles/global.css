@@ -30,6 +30,8 @@
   --line: #e7e1d8; /* borders */
   --accent: #0f6e66; /* links, buttons (deep teal) */
   --accent-soft: #d8efe9; /* chip / badge backgrounds */
+  --progress: #8a3a12; /* "In progress" badge text */
+  --progress-soft: #fce5d8; /* "In progress" badge background */
 
   /* Watercolour wash colours (used for the soft background blobs) */
   --wash-peach: #f8c9b4;
@@ -45,6 +47,8 @@
   --line: #2c3240;
   --accent: #6cd4c4;
   --accent-soft: #1d3a3a;
+  --progress: #f8c7ab;
+  --progress-soft: #46291d;
 
   --wash-peach: #7a3e2e;
   --wash-lilac: #45386e;
@@ -64,6 +68,8 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-progress: var(--progress);
+  --color-progress-soft: var(--progress-soft);
   --color-wash-peach: var(--wash-peach);
   --color-wash-lilac: var(--wash-lilac);
   --color-wash-sky: var(--wash-sky);

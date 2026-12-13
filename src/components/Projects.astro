@@ -1,0 +1,23 @@
+---
+/**
+ * Projects.astro: a grid of project cards.
+ * To add a project, add an entry to `projects` in profile.ts
+ * (and a Markdown file in src/content/projects/ for its page).
+ */
+import Section from './Section.astro';
+import ProjectCard from './ProjectCard.astro';
+import { projects } from '../data/profile';
+---
+
+<Section id="projects" title="Projects">
+  <!-- 1 column on phones, 2 on wider screens -->
+  <ul class="grid gap-6 sm:grid-cols-2">
+    {
+      projects.map((project) => (
+        <li>
+          <ProjectCard project={project} />
+        </li>
+      ))
+    }
+  </ul>
+</Section>

@@ -1,0 +1,25 @@
+---
+/**
+ * Skills.astro: skills shown as chips, grouped by category.
+ * Edit the `skills` list in profile.ts to change them.
+ */
+import Section from './Section.astro';
+import { skills } from '../data/profile';
+---
+
+<Section id="skills" title="Skills">
+  <div class="grid gap-8 sm:grid-cols-2">
+    {
+      skills.map((group) => (
+        <div class="rounded-2xl border border-line bg-card p-6">
+          <h3 class="text-lg font-semibold">{group.group}</h3>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {group.items.map((skill) => (
+              <li class="rounded-full bg-accent-soft px-3 py-1.5 text-sm font-medium text-accent">{skill}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>
