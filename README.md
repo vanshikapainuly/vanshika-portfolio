@@ -186,7 +186,7 @@ Also free, but needs a little more setup:
 - [x] `public/resume.pdf` generated (no phone number)
 - [x] LinkedIn and GitHub URLs in `profile.ts`
 - [ ] Project GitHub/demo links (or leave them as placeholders: they stay hidden)
-- [ ] Pitches for Bus PS and QR File Share
+- [x] Pitches for Bus PS and QR File Share
 - [ ] Project write-ups in `src/content/projects/`
 - [ ] Your paintings and poems (Beyond Code)
 - [ ] `site.url` set to your live address

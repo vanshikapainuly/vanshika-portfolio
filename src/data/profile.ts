@@ -162,7 +162,8 @@ export const projects: Project[] = [
   {
     slug: 'bus-ps',
     title: 'Bus PS: Campus Bus Reservation System',
-    pitch: '<ADD PITCH>',
+    pitch:
+      'Web app for booking bus tickets between the university and town, with schedules, seat availability, and bus, conductor and destination management.',
     tech: ['Python', 'MySQL', 'HTML/CSS/JS'],
     status: 'Completed',
     year: '2024',
@@ -172,7 +173,8 @@ export const projects: Project[] = [
   {
     slug: 'qr-file-share',
     title: 'QR File Share: Local Network File Server',
-    pitch: '<ADD PITCH>',
+    pitch:
+      'Runs a local HTTP server on a desktop and shows a QR code with its IP address, so any device on the same network can open the shared files.',
     tech: ['Python'],
     status: 'Completed',
     year: '2023',
