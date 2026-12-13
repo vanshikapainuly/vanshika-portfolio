@@ -4,6 +4,8 @@
 
 // Importing the stylesheet here makes Tailwind's classes available on this page.
 import '../styles/global.css';
+// Step 2 check: read content from the single data file.
+import { person, projects } from '../data/profile';
 ---
 
 <html lang="en">
@@ -15,9 +17,10 @@ import '../styles/global.css';
 	</head>
 	<body class="min-h-screen grid place-items-center bg-slate-50 text-slate-800">
 		<main class="text-center">
-			<h1 class="text-4xl font-bold">Vanshika Painuly</h1>
+			<h1 class="text-4xl font-bold">{person.name}</h1>
+			<p class="mt-1 text-slate-600">{person.title}</p>
 			<!-- If this line is styled (teal, larger text), Tailwind is working. -->
-			<p class="mt-2 text-lg text-teal-700">Astro + Tailwind are set up ✔</p>
+			<p class="mt-2 text-lg text-teal-700">Astro + Tailwind are set up ✔ · {projects.length} projects loaded from profile.ts</p>
 		</main>
 	</body>
 </html>
