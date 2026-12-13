@@ -96,19 +96,21 @@
         position: absolute;
         z-index: 0;
         border-radius: 50%;
-        opacity: 0.5;
       }
       .wash.sky {
         width: 95mm; height: 70mm; left: -25mm; top: -25mm;
-        background: radial-gradient(circle, var(--sky) 0%, transparent 68%);
+        /* colour mixed 50% with transparent = soft wash (cheaper in PDFs than `opacity`) */
+        background: radial-gradient(circle, color-mix(in srgb, var(--sky) 50%, transparent) 0%, transparent 68%);
       }
       .wash.lilac {
         width: 90mm; height: 75mm; right: -30mm; top: -15mm;
-        background: radial-gradient(circle, var(--lilac) 0%, transparent 68%);
+        /* colour mixed 50% with transparent = soft wash (cheaper in PDFs than `opacity`) */
+        background: radial-gradient(circle, color-mix(in srgb, var(--lilac) 50%, transparent) 0%, transparent 68%);
       }
       .wash.peach {
         width: 110mm; height: 70mm; right: -35mm; bottom: -35mm;
-        background: radial-gradient(circle, var(--peach) 0%, transparent 68%);
+        /* colour mixed 50% with transparent = soft wash (cheaper in PDFs than `opacity`) */
+        background: radial-gradient(circle, color-mix(in srgb, var(--peach) 50%, transparent) 0%, transparent 68%);
       }
 
       .page {
@@ -123,6 +125,7 @@
          positioned elements into the PDF after the rest, which scrambles the
          reading order for recruiters' screening software (ATS). */
       header {
+        min-height: 41mm; /* room for the doodle corner */
         padding-right: 52mm; /* room for the doodle cluster */
       }
       h1 {
@@ -135,10 +138,16 @@
         font-variation-settings: 'SOFT' 100, 'WONK' 1;
       }
       .tagline {
-        margin-top: 2.2mm;
-        font-size: 10.5pt;
-        font-weight: 600;
-        color: var(--accent);
+        display: inline-block;
+        margin-top: 3mm;
+        padding: 0.8mm 3.5mm;
+        border: 0.35mm solid var(--ink);
+        border-radius: 2.5mm;
+        background: var(--mustard);
+        box-shadow: 0.6mm 0.6mm 0 var(--ink);
+        font-size: 11pt;
+        font-weight: 700;
+        /* no tilt here: transforms push text later in the PDF reading order (ATS) */
       }
       .intro {
         margin-top: 2mm;
@@ -350,11 +359,7 @@
       <!-- ===================== HEADER ===================== -->
       <header>
         <h1>Vanshika Painuly</h1>
-        <p class="tagline">Software Engineer · Backend · AI Agents &amp; MCP · Automation</p>
-        <p class="intro">
-          I build backend systems and AI-agent tools: MCP servers, Claude-powered workflows and automation that
-          save people hours.
-        </p>
+        <p class="tagline">Software Engineer</p>
 
         <ul class="contact">
           <li>
