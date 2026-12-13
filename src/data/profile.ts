@@ -95,6 +95,9 @@ export const person = {
   intro:
     'I build backend systems and AI-agent tools: MCP servers, Claude-powered workflows and automation that save people hours.',
 
+  /** Short line above your email in the Contact section. */
+  contactNote: 'The best way to reach me is by email.',
+
   /** About section. Each string is one paragraph. */
   about: [
     'Software Engineer at ZSapiens (intern Sep 2025 – Jun 2026, full-time since Jul 2026). I build Model Context Protocol (MCP) tools in Python with FastMCP and agentic workflows in n8n powered by Claude, and I\'m the sole developer of a production referral & rewards platform (PHP, MySQL).',
@@ -232,6 +235,10 @@ export const leadership: LeadershipRole[] = [
 // Beyond Code: replace these placeholders with your own work.
 // Put image files in public/images/beyond-code/ and update `src` and `alt`.
 // ---------------------------------------------------------------------------
+
+/** Short line at the top of the Beyond Code section. */
+export const beyondCodeIntro =
+  'Outside code I paint watercolours, write poetry and make 2D cartoons.';
 
 export const paintings: Painting[] = [
   {

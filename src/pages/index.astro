@@ -3,22 +3,17 @@
  * index.astro: the home page.
  *
  * It just stacks the section components in order. To change the order
- * of sections, move the lines below around.
+ * of sections, move the lines below around (and the links in Nav.astro).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
 import Projects from '../components/Projects.astro';
 import Skills from '../components/Skills.astro';
-
-// Sections not built yet (Step 6). Each is replaced by its own component.
-const comingSoon = [
-  { id: 'leadership', title: 'Leadership & Certifications' },
-  { id: 'beyond-code', title: 'Beyond Code' },
-  { id: 'contact', title: 'Contact' },
-];
+import Leadership from '../components/Leadership.astro';
+import BeyondCode from '../components/BeyondCode.astro';
+import Contact from '../components/Contact.astro';
 ---
 
 <BaseLayout>
@@ -27,12 +22,7 @@ const comingSoon = [
   <Experience />
   <Projects />
   <Skills />
-
-  {
-    comingSoon.map((section) => (
-      <Section id={section.id} title={section.title}>
-        <p class="text-muted">Coming in the next steps.</p>
-      </Section>
-    ))
-  }
+  <Leadership />
+  <BeyondCode />
+  <Contact />
 </BaseLayout>
