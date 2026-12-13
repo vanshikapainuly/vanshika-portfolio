@@ -189,5 +189,5 @@ Also free, but needs a little more setup:
 - [x] Pitches for Bus PS and QR File Share
 - [ ] Project write-ups in `src/content/projects/`
 - [ ] Your paintings and poems (Beyond Code)
-- [ ] `site.url` set to your live address
+- [x] `site.url` set to your live address
 - [ ] PageSpeed Insights: 90+ in all four categories

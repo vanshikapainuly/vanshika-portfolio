@@ -73,7 +73,7 @@ export interface Poem {
 
 export const site = {
   /** Your live website address. Update after deploying (also in astro.config.mjs). */
-  url: 'https://<ADD-YOUR-DOMAIN>',
+  url: 'https://vanshika-portfolio-orpin.vercel.app',
   title: 'Vanshika Painuly · Software Engineer',
   description:
     'Vanshika Painuly: Software Engineer building backend systems, AI-agent tools (MCP servers, Claude-powered workflows) and automation.',
