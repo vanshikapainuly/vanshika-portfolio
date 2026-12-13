@@ -6,6 +6,7 @@
  * Placeholder text ("<ADD PITCH>") and placeholder links ("<ADD LINK>")
  * are hidden automatically, so cards stay tidy until you fill them in.
  */
+import StatusBadge from './StatusBadge.astro';
 import { isPlaceholder, isRealLink, type Project } from '../data/profile';
 
 interface Props {
@@ -14,7 +15,6 @@ interface Props {
 
 const { project } = Astro.props;
 
-const inProgress = project.status === 'In progress';
 const headingId = `project-${project.slug}`;
 ---
 
@@ -22,20 +22,7 @@ const headingId = `project-${project.slug}`;
   aria-labelledby={headingId}
   class="flex h-full flex-col rounded-2xl border border-line bg-card p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
 >
-  <!-- Status badge (+ year, if given) -->
-  <p class="flex items-center gap-2 text-sm">
-    <span
-      class:list={[
-        'inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold',
-        inProgress ? 'bg-progress-soft text-progress' : 'bg-accent-soft text-accent',
-      ]}
-    >
-      <!-- Small dot: just decoration, the word carries the meaning -->
-      <span aria-hidden="true" class="h-2 w-2 rounded-full bg-current"></span>
-      {project.status}
-    </span>
-    {project.year && <span class="text-muted">{project.year}</span>}
-  </p>
+  <StatusBadge status={project.status} year={project.year} />
 
   <h3 id={headingId} class="mt-4 text-xl font-semibold leading-snug">{project.title}</h3>
 

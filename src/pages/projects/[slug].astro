@@ -1,0 +1,87 @@
+---
+/**
+ * [slug].astro: builds one page per project, at /projects/<slug>.
+ *
+ * The square brackets mean "dynamic route": Astro calls getStaticPaths()
+ * once at build time to learn which pages to create, then renders this
+ * template for each one.
+ *
+ * Data comes from two places:
+ *  - profile.ts: title, pitch, tech, status, links (the header)
+ *  - src/content/projects/<slug>.md: the write-up (the body)
+ */
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { projects, site, isPlaceholder, isRealLink, type Project } from '../../data/profile';
+
+// One page for every project listed in profile.ts.
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+// Find the matching Markdown file. If it's missing, stop the build with a clear message.
+const entry = await getEntry('projects', project.slug);
+if (!entry) {
+  throw new Error(
+    `No Markdown file for project "${project.slug}". Create src/content/projects/${project.slug}.md`,
+  );
+}
+
+// Turn the Markdown into HTML we can place on the page.
+const { Content } = await render(entry);
+
+// Description for search engines: frontmatter → pitch → site default.
+const description =
+  entry.data.description ?? (isPlaceholder(project.pitch) ? site.description : project.pitch);
+---
+
+<BaseLayout title={`${project.title} · Vanshika Painuly`} description={description}>
+  <article class="mx-auto max-w-3xl px-5 py-16 sm:py-20">
+    <a href="/#projects" class="text-sm font-semibold text-accent underline-offset-4 hover:underline">
+      ← Back to all projects
+    </a>
+
+    <!-- Header: everything here comes from profile.ts -->
+    <header class="mt-8 border-b border-line pb-8">
+      <StatusBadge status={project.status} year={project.year} />
+      <h1 class="mt-4 text-4xl font-semibold leading-tight sm:text-5xl">{project.title}</h1>
+      {!isPlaceholder(project.pitch) && <p class="mt-4 text-lg leading-relaxed text-muted">{project.pitch}</p>}
+
+      <ul class="mt-6 flex flex-wrap gap-2" aria-label="Technologies used">
+        {project.tech.map((tech) => <li class="rounded-full bg-accent-soft px-3 py-1.5 text-sm font-medium text-accent">{tech}</li>)}
+      </ul>
+
+      <div class="mt-6 flex flex-wrap gap-4">
+        {
+          isRealLink(project.githubUrl) && (
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="rounded-full border border-accent px-5 py-2 font-semibold text-accent hover:bg-accent-soft">
+              GitHub ↗<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          )
+        }
+        {
+          isRealLink(project.demoUrl) && (
+            <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-accent px-5 py-2 font-semibold text-paper hover:opacity-90">
+              Live demo ↗<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          )
+        }
+      </div>
+    </header>
+
+    <!-- Body: the Markdown file, styled by the .prose-content rules in global.css -->
+    <div class="prose-content mt-10">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
